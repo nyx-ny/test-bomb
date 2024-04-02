@@ -14,6 +14,8 @@ namespace PumpUI.General {
         {
             if(animator == null) return;
             animator.Play(animationName);
+
+            this.gameObject.SetActive(false);
         }
     }
 }

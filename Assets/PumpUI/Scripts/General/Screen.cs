@@ -48,7 +48,11 @@ namespace PumpUI.General {
 
         private void TryActivateScreen(Screen screen)
         {
-            if(screen == null) return;
+            if(screen == null)
+            {
+                Debug.LogWarning($"{this.gameObject.name} tried  to redirect to non existing target screen");
+                return;
+            }
 
             screen.gameObject.SetActive(true);
         }
