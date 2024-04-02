@@ -20,13 +20,12 @@ namespace PumpUI.Buttons {
         public Button superDownButton;
         public bool DebugMode = false;
 
-
-        public void OnClick(Type buttonType, GameObject dependsOn, UnityEvent eventToTrigger)
+        public void OnClick(Type buttonType, GameObject dependsOn, Action action)
         {
             GetButton(buttonType).onClick.AddListener(() => {
                 if (dependsOn != null && !dependsOn.activeInHierarchy) return;
 
-                eventToTrigger.Invoke();
+                action.Invoke();
             });
         }
 
