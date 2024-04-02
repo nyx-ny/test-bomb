@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PumpUI {
+namespace PumpUI.General {
     public class YesNoScreen : Screen
     {
         public Screen yesScreen;

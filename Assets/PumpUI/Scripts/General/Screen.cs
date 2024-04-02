@@ -3,11 +3,30 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PumpUI {
+namespace PumpUI.General {
     public class Screen : MonoBehaviour
     {
+        public static Screen current;
+
         [Header("Gerenciador de botões (pode ficar vazio se não usa lógica de botão)")]
         public Buttons.Manager buttonManager;
+        [Header("Configurações da lógica de apertar C para retornar")]
+        public bool allowReturn = true;
+        public Screen customReturnScreen;
+        private Screen _originScreen;
+
+        public void Awake()
+        {
+            if(buttonManager == null) return;
+            if(!allowReturn) return;
+            if(customReturnScreen != null)
+            {
+                OnClick(Buttons.Type.C, () => Redirect(customReturnScreen));
+                return;
+            }
+            OnClick(Buttons.Type.C, () => Redirect(_originScreen));
+        }
+
         public void Redirect(Screen screen)
         {
             this.gameObject.SetActive(false);
@@ -27,6 +46,7 @@ namespace PumpUI {
             if(screen == null) return;
 
             screen.gameObject.SetActive(true);
+            Screen.current = screen;
         }
     }
 }

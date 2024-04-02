@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PumpUI {
+namespace PumpUI.General {
     public class RunAnimation : MonoBehaviour
     {
         [Header("Animação para rodar quando o objeto é ativado")]
