@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PumpUI.General {
+namespace PumpUI.Screens {
     public class YesNoScreen : Screen
     {
         [Header("Após apertar para cima/baixo, redireciona para a tela correspondente")]

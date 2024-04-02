@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PumpUI.General {
+namespace PumpUI {
     public class Background : MonoBehaviour
     {
         public static Color color;

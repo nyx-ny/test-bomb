@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using PumpUI.Screens;
 
-
-namespace PumpUI.General {
+namespace PumpUI.Screens {
     public class Redirect : MonoBehaviour
     {
         [Header("Quando ativado, vai redirecionar para a tela escolhida")]

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PumpUI.General {
+namespace PumpUI.Screens.Selection {
     public class Option : MonoBehaviour
     {
         public Graphic[] highlightWhite;

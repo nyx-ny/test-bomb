@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PumpUI.General {
+namespace PumpUI.Screens {
     public class Screen : MonoBehaviour
     {
         public static Screen current;

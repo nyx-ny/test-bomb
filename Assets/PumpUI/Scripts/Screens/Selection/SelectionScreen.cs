@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PumpUI.General {
+namespace PumpUI.Screens.Selection {
     public class SelectionScreen : Screen
     {
         public Option[] options;
@@ -11,8 +11,7 @@ namespace PumpUI.General {
         public Sprite downArrow;
         public Sprite leftArrow;
         [HideInInspector]
-        public Option selected;
-        private Vector3[] _optionPositions;
+        public int selectedIndex;
 
         void Start()
         {

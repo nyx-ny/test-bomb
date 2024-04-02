@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using System;
+using PumpUI.Screens;
 
 namespace PumpUI.Buttons {
     public class Manager : MonoBehaviour
@@ -22,7 +23,7 @@ namespace PumpUI.Buttons {
 
         public void Start()
         {
-            General.Screen.buttonManager = this;
+            Screen.buttonManager = this;
         }
 
         public void OnClick(Type buttonType, GameObject dependsOn, Action action)
