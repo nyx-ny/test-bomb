@@ -19,6 +19,8 @@ namespace PumpUI.Screens.Selection {
 
         void Start()
         {
+            foreach (var option in options) { option.TurnOff(); }
+
             OnClick(Buttons.Type.Up, () => {
                 if(UpOption(_highlightIndex) == null) return;
 
@@ -37,6 +39,8 @@ namespace PumpUI.Screens.Selection {
             });
 
             ChangeHighlighted(0);
+            ChangeHighlighted(1);
+            ChangeHighlighted(0);
         }
 
         private void ChangeHighlighted(int newIndex)
@@ -46,13 +50,24 @@ namespace PumpUI.Screens.Selection {
             var newHighlighted = options[newIndex];
 
             if(oldHighlighted == UpOption(newIndex)) {
-                UpOption(oldIndex)?.SetArrow(null);
-                oldHighlighted.SetArrow(upArrow);
-                DownOption(newIndex)?.SetArrow(downArrow);
-            } else {
-                UpOption(newIndex)?.SetArrow(upArrow);
-                oldHighlighted.SetArrow(downArrow);
-                DownOption(oldIndex)?.SetArrow(null);
+                if(DownOption(newIndex) == null)
+                {
+                    UpOption(oldIndex)?.TurnArrowOff();
+                } else {
+                    UpOption(oldIndex)?.TurnOff();
+                }
+
+                oldHighlighted.TurnOnWithArrow(upArrow);
+                DownOption(newIndex)?.TurnOnWithArrow(downArrow);
+            } else { // when oldHighlighted == DownOption(newIndex)
+                if(UpOption(newIndex) == null)
+                {
+                    DownOption(oldIndex)?.TurnArrowOff();
+                } else {
+                    DownOption(oldIndex)?.TurnOff();
+                }
+                oldHighlighted.TurnOnWithArrow(downArrow);
+                UpOption(newIndex)?.TurnOnWithArrow(upArrow);
             }
 
             oldHighlighted.SetHighlight(false);
@@ -61,7 +76,7 @@ namespace PumpUI.Screens.Selection {
             _highlightIndex = newIndex;
         }
 
-        private Option UpOption(int index) => index == 0 ? null : options[index + 1];
+        private Option UpOption(int index) => index == 0 ? null : options[index - 1];
 
         private Option DownOption(int index) => index == (options.Length - 1) ? null : options[index + 1];
     }

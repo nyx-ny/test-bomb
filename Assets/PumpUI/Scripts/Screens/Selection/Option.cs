@@ -26,6 +26,14 @@ namespace PumpUI.Screens.Selection {
             }
         }
 
-        public void SetArrow(Sprite sprite) => Arrow.sprite = sprite;
+        public void TurnOnWithArrow(Sprite arrowSprite) {
+            gameObject.SetActive(true);
+            Arrow.gameObject.SetActive(true);
+            Arrow.sprite = arrowSprite;
+        }
+
+        public void TurnOff() => gameObject.SetActive(false);
+
+        public void TurnArrowOff() => Arrow.gameObject.SetActive(false);
     }
 }
