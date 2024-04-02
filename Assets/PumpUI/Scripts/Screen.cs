@@ -6,12 +6,12 @@ using UnityEngine;
 namespace PumpUI {
     public class Screen : MonoBehaviour
     {
+        [Header("Gerenciador de botões (pode ficar vazio se não usa lógica de botão)")]
         public Buttons.Manager buttonManager;
-
         public void Redirect(Screen screen)
         {
             this.gameObject.SetActive(false);
-            screen.gameObject.SetActive(true);
+            TryActivateScreen(screen);
         }
 
         protected void OnClick(Buttons.Type buttonType, Action action) {
@@ -20,6 +20,13 @@ namespace PumpUI {
                 this.gameObject,
                 action
             );
+        }
+
+        private void TryActivateScreen(Screen screen)
+        {
+            if(screen == null) return;
+
+            screen.gameObject.SetActive(true);
         }
     }
 }
