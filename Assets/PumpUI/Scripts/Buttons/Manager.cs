@@ -20,6 +20,11 @@ namespace PumpUI.Buttons {
         public Button superDownButton;
         public bool DebugMode = false;
 
+        public void Start()
+        {
+            General.Screen.buttonManager = this;
+        }
+
         public void OnClick(Type buttonType, GameObject dependsOn, Action action)
         {
             GetButton(buttonType).onClick.AddListener(() => {

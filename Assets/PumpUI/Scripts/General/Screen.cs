@@ -7,9 +7,8 @@ namespace PumpUI.General {
     public class Screen : MonoBehaviour
     {
         public static Screen current;
+        public static Buttons.Manager buttonManager;
 
-        [Header("Gerenciador de botões (pode ficar vazio se não usa lógica de botão)")]
-        public Buttons.Manager buttonManager;
         [Header("Configurações da lógica de apertar C para retornar")]
         public bool allowReturn = true;
         public Screen customReturnScreen;
