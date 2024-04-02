@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PumpUI.General {
+namespace PumpUI.Screens {
     public class WaitForButtonScreen : Screen
     {
         [Header("Após apertar o botão, redireciona para a next screen")]
