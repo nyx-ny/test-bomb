@@ -12,6 +12,7 @@ namespace PumpUI.General {
         void OnEnable()
         {
             Screen.current.Redirect(targetScreen);
+            this.gameObject.SetActive(false);
         }
     }
 }

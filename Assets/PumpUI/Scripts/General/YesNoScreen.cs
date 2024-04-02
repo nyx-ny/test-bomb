@@ -5,6 +5,7 @@ using UnityEngine;
 namespace PumpUI.General {
     public class YesNoScreen : Screen
     {
+        [Header("Após apertar para cima/baixo, redireciona para a tela correspondente")]
         public Screen yesScreen;
         public Screen noScreen;
 

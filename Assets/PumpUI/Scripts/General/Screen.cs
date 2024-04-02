@@ -27,6 +27,11 @@ namespace PumpUI.General {
             OnClick(Buttons.Type.C, () => Redirect(_originScreen));
         }
 
+        public void OnEnable()
+        {
+            Screen.current = this;
+        }
+
         public void Redirect(Screen screen)
         {
             this.gameObject.SetActive(false);
@@ -46,7 +51,6 @@ namespace PumpUI.General {
             if(screen == null) return;
 
             screen.gameObject.SetActive(true);
-            Screen.current = screen;
         }
     }
 }
