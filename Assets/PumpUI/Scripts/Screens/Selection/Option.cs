@@ -25,5 +25,7 @@ namespace PumpUI.Screens.Selection {
                 graphic.color = color1;
             }
         }
+
+        public void SetArrow(Sprite sprite) => Arrow.sprite = sprite;
     }
 }
