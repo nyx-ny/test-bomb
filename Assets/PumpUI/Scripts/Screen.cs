@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,14 @@ namespace PumpUI {
         {
             this.gameObject.SetActive(false);
             screen.gameObject.SetActive(true);
+        }
+
+        protected void OnClick(Buttons.Type buttonType, Action action) {
+            buttonManager.OnClick(
+                buttonType,
+                this.gameObject,
+                action
+            );
         }
     }
 }
