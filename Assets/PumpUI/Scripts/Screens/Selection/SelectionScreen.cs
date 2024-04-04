@@ -10,16 +10,18 @@ namespace PumpUI.Screens.Selection {
         [System.Serializable]
         public class OnSelectedEvent : UnityEvent<int, string> {}
 
-        public Option[] options;
         public Sprite upArrow;
         public Sprite downArrow;
         public Sprite leftArrow;
         public OnSelectedEvent onSelected;
+        public GameObject optionParent;
+        [HideInInspector]
+        public Option[] options;
         private int _highlightIndex = 0;
 
         void Start()
         {
-            foreach (var option in options) { option.TurnOff(); }
+            options = optionParent.GetComponentsInChildren<Option>(true);
 
             OnClick(Buttons.Type.Up, () => {
                 if(UpOption(_highlightIndex) == null) return;
@@ -35,12 +37,30 @@ namespace PumpUI.Screens.Selection {
 
             OnClick(Buttons.Type.Left, () => {
                 onSelected?.Invoke(_highlightIndex, options[_highlightIndex].gameObject.name);
-                ChangeHighlighted(0);
+                ResetUI();
             });
 
-            ChangeHighlighted(0);
-            ChangeHighlighted(1);
-            ChangeHighlighted(0);
+            ResetUI();
+        }
+
+        private void ResetUI()
+        {
+            foreach (var option in options) { option.TurnOff(); }
+
+            _highlightIndex = 0;
+            var current = options[_highlightIndex];
+
+            current.TurnOnWithArrow(leftArrow);
+            current.SetHighlight(true);
+
+            var down = DownOption(_highlightIndex);
+            down?.TurnOnWithArrow(downArrow);
+            down?.SetHighlight(false);
+
+            var downDown = DownOption(_highlightIndex + 1);
+            downDown?.gameObject.SetActive(true);
+            downDown?.TurnArrowOff();
+            downDown?.SetHighlight(false);
         }
 
         private void ChangeHighlighted(int newIndex)
@@ -48,6 +68,7 @@ namespace PumpUI.Screens.Selection {
             var oldIndex = _highlightIndex;
             var oldHighlighted = options[oldIndex];
             var newHighlighted = options[newIndex];
+            newHighlighted.TurnOnWithArrow(leftArrow);
 
             if(oldHighlighted == UpOption(newIndex)) {
                 if(DownOption(newIndex) == null)
@@ -71,7 +92,6 @@ namespace PumpUI.Screens.Selection {
             }
 
             oldHighlighted.SetHighlight(false);
-            newHighlighted.TurnOnWithArrow(leftArrow);
             newHighlighted.SetHighlight(true);
 
             _highlightIndex = newIndex;
