@@ -71,6 +71,7 @@ namespace PumpUI.Screens.Selection {
             }
 
             oldHighlighted.SetHighlight(false);
+            newHighlighted.TurnOnWithArrow(leftArrow);
             newHighlighted.SetHighlight(true);
 
             _highlightIndex = newIndex;
