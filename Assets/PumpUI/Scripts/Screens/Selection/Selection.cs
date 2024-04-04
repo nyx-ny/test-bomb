@@ -7,14 +7,11 @@ using UnityEngine.Events;
 namespace PumpUI.Screens.Selection {
     public class Selection : Redirect
     {
-        [System.Serializable]
-        public class OnSelectedEvent : UnityEvent<int, string> {}
         [Header("Arrows")]
 
         public Sprite upArrow;
         public Sprite downArrow;
         public Sprite leftArrow;
-        public OnSelectedEvent onSelected;
         public GameObject optionParent;
         [HideInInspector]
         public Option[] options;

@@ -7,6 +7,7 @@ namespace PumpUI.Screens {
     public class Screen : MonoBehaviour
     {
         public static Screen current;
+        private float _lastEnabled = -1;
 
         [HideInInspector]
         public Screen originScreen;
@@ -14,10 +15,17 @@ namespace PumpUI.Screens {
         public void OnEnable()
         {
             Screen.current = this;
+            _lastEnabled = Time.time;
         }
 
         public void Redirect(Screen screen)
         {
+            if(Time.time - _lastEnabled < 0.01f)
+            {
+                Debug.LogWarning($"{this.gameObject.name} tried to redirect too early ({Time.time}/{_lastEnabled})");
+                return;
+            }
+
             this.gameObject.SetActive(false);
 
             if(screen == null)

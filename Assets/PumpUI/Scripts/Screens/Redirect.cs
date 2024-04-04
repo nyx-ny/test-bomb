@@ -30,9 +30,10 @@ namespace PumpUI.Screens {
         {
             if(screen == null)
             {
-                Debug.LogWarning($"{this.gameObject.name} tried to redirect to non existing target screen");
+                Debug.LogWarning($"{this.gameObject} tried to redirect to non existing target screen");
                 return;
             }
+            Debug.Log($"{this.gameObject} -> {screen.gameObject}");
             Screen.current.Redirect(screen);
         }
     }

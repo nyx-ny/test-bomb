@@ -8,16 +8,16 @@ namespace PumpUI.Screens {
     {
         public Screen screen;
 
-        void Awake()
+        void Start()
         {
-            this.gameObject.SetActive(false);
+            gameObject.SetActive(false);
         }
 
 
         void OnEnable()
         {
+            gameObject.SetActive(false);
             DoRedirect(screen);
-            this.gameObject.SetActive(false);
         }
     }
 }

@@ -10,10 +10,9 @@ namespace PumpUI.Screens {
 
         void Start()
         {
+            var screen = customReturnScreen == null ? Screen.current.originScreen : customReturnScreen;
             OnClick(Buttons.Type.C, () => {
-                DoRedirect(
-                    customReturnScreen == null ? Screen.current.originScreen : customReturnScreen
-                );
+                DoRedirect(screen);
             });
         }
     }

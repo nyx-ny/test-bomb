@@ -13,7 +13,7 @@ namespace PumpUI {
         void OnEnable()
         {
             if(animator == null) return;
-            animator.Play(animationName);
+            animator.Play(animationName, -1, 0f);
 
             this.gameObject.SetActive(false);
         }
