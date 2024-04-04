@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace PumpUI.Screens {
-    public class YesNoScreen : Screen
+    public class RedirectOnYesNo : Redirect
     {
         [Header("Após apertar para cima/baixo, redireciona para a tela correspondente")]
         public Screen yesScreen;
@@ -11,8 +11,8 @@ namespace PumpUI.Screens {
 
         void Start()
         {
-            OnClick(Buttons.Type.Up, () => Redirect(yesScreen));
-            OnClick(Buttons.Type.Down, () => Redirect(noScreen));
+            OnClick(Buttons.Type.Up, () => DoRedirect(yesScreen));
+            OnClick(Buttons.Type.Down, () => DoRedirect(noScreen));
         }
     }
 }

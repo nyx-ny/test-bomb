@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,19 +7,33 @@ using PumpUI.Screens;
 namespace PumpUI.Screens {
     public class Redirect : MonoBehaviour
     {
-        [Header("Quando ativado, vai redirecionar para a tela escolhida")]
-        public Screen targetScreen;
+        [HideInInspector]
+        public Buttons.Manager buttonManager;
 
-        void Awake()
+        public Buttons.Manager GetButtons()
         {
-            this.gameObject.SetActive(false);
+            if(buttonManager != null) return buttonManager;
+
+            buttonManager = FindObjectOfType<Buttons.Manager>();
+            return buttonManager;
         }
 
+        public void OnClick(Buttons.Type buttonType, Action action) {
+            GetButtons().OnClick(
+                buttonType,
+                this.gameObject,
+                action
+            );
+        }
 
-        void OnEnable()
+        public void DoRedirect(Screen screen)
         {
-            Screen.current.Redirect(targetScreen);
-            this.gameObject.SetActive(false);
+            if(screen == null)
+            {
+                Debug.LogWarning($"{this.gameObject.name} tried to redirect to non existing target screen");
+                return;
+            }
+            Screen.current.Redirect(screen);
         }
     }
 }

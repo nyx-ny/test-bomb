@@ -9,6 +9,7 @@ namespace PumpUI.Screens.Selection {
         public Graphic[] highlightWhite;
         public Graphic[] highlightBlue;
         public Image Arrow;
+        public GameObject activateWhenSelected;
 
         public void SetHighlight(bool state)
         {
@@ -24,6 +25,13 @@ namespace PumpUI.Screens.Selection {
             {
                 graphic.color = color1;
             }
+        }
+
+        public void Select()
+        {
+            if (activateWhenSelected == null) return;
+
+            activateWhenSelected.SetActive(true);
         }
 
         public void TurnOnWithArrow(Sprite arrowSprite) {

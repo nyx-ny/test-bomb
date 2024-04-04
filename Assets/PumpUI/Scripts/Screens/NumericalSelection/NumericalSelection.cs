@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 
 namespace PumpUI.Screens.NumericalSelection {
-    public class NumericalSelectionScreen : Screen
+    public class NumericalSelection : Redirect
     {
         public GameObject optionParent;
         [HideInInspector]

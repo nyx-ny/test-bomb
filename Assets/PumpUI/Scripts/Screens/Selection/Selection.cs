@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 
 namespace PumpUI.Screens.Selection {
-    public class SelectionScreen : Screen
+    public class Selection : Redirect
     {
         [System.Serializable]
         public class OnSelectedEvent : UnityEvent<int, string> {}
