@@ -9,6 +9,7 @@ namespace PumpUI.Screens.Selection {
     {
         [System.Serializable]
         public class OnSelectedEvent : UnityEvent<int, string> {}
+        [Header("Arrows")]
 
         public Sprite upArrow;
         public Sprite downArrow;

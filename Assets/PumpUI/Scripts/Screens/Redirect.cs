@@ -9,6 +9,12 @@ namespace PumpUI.Screens {
         [Header("Quando ativado, vai redirecionar para a tela escolhida")]
         public Screen targetScreen;
 
+        void Awake()
+        {
+            this.gameObject.SetActive(false);
+        }
+
+
         void OnEnable()
         {
             Screen.current.Redirect(targetScreen);

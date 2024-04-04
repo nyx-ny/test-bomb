@@ -7,7 +7,7 @@ namespace PumpUI.Screens {
     public class Screen : MonoBehaviour
     {
         public static Screen current;
-        [Header("Gerenciador de botões, pode ficar vazio se não usa lógica de botão")]
+        [HideInInspector]
 
         public Buttons.Manager buttonManager;
 
@@ -18,6 +18,8 @@ namespace PumpUI.Screens {
 
         public void Awake()
         {
+            buttonManager = FindObjectOfType<Buttons.Manager>();
+
             if(!allowReturn) return;
             if(customReturnScreen != null)
             {
