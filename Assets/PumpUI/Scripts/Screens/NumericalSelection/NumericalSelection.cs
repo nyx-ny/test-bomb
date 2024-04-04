@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using System.Text;
 
 namespace PumpUI.Screens.NumericalSelection {
     public class NumericalSelection : Redirect
@@ -36,6 +37,19 @@ namespace PumpUI.Screens.NumericalSelection {
             });
 
             ResetUI();
+        }
+
+        public string GetValue()
+        {
+            var concatenatedValues = new StringBuilder();
+
+            foreach (var option in options)
+            {
+                int value = option.GetValue();
+                concatenatedValues.Append(value.ToString());
+            }
+
+            return concatenatedValues.ToString();
         }
 
         private void ResetUI()

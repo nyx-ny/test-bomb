@@ -28,7 +28,10 @@ namespace PumpUI.Screens.NumericalSelection {
             }
         }
 
+        public int GetValue() => number < 0 ? 0 : number;
+
         public void Add() => SetNumber(number == 9 ? 0 : number + 1);
+
         public void Subtract() => SetNumber(number < 1 ? 9 : number - 1);
 
         private void SetNumber(int i) {

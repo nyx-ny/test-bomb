@@ -18,6 +18,7 @@ namespace PumpUI.Screens.Selection {
         public GameObject optionParent;
         [HideInInspector]
         public Option[] options;
+        private string _selectedName;
         private int _highlightIndex = 0;
 
         void Start()
@@ -37,12 +38,16 @@ namespace PumpUI.Screens.Selection {
             });
 
             OnClick(Buttons.Type.Left, () => {
-                onSelected?.Invoke(_highlightIndex, options[_highlightIndex].gameObject.name);
+                var selected = options[_highlightIndex];
+                _selectedName = selected.gameObject.name;
+                selected.Select();
                 ResetUI();
             });
 
             ResetUI();
         }
+
+        public string GetValue() => _selectedName;
 
         private void ResetUI()
         {
